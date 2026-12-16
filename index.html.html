@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>MASTERTEC — RCB Digital | Calibração de Balanças</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom scrollbar suave */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    /* Estilos de Impressão A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 6mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-container {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      #a4-sheet {
+        width: 100% !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 8.5pt !important;
+      }
+      .page-break-avoid {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="pb-24 select-none sm:select-auto">
+
+  <!-- CABEÇALHO FIXO DO APP -->
+  <header class="no-print sticky top-0 z-40 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-lg border-b border-blue-800/60">
+    <div class="max-w-4xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Logo SVG Industrial -->
+        <div class="w-9 h-9 rounded-xl bg-blue-600/30 border border-blue-400/40 flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-5 h-5 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold tracking-tight text-sm sm:text-base text-white">MASTERTEC</span>
+            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">RCB Digital</span>
+          </div>
+          <p class="text-[11px] text-slate-300 truncate">Soluções em Pesagem • Portaria INMETRO</p>
+        </div>
+      </div>
+
+      <!-- Ações Rápidas no Topo -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openConfirmModal('example')" title="Carregar Exemplo da Planilha" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-medium text-sky-300 border border-slate-700 transition">
+          Exemplo
+        </button>
+        <button onclick="openConfirmModal('clear')" title="Limpar Tudo / Nova Calibração" class="px-2.5 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-600 active:scale-95 text-xs font-semibold text-white shadow transition flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+          <span>Nova</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Status Rápido da Balança Ativa -->
+    <div class="bg-slate-950/60 border-t border-slate-800/80 px-3 py-1.5 text-[11px] text-slate-300">
+      <div class="max-w-4xl mx-auto flex items-center justify-between gap-2 overflow-x-auto whitespace-nowrap">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="font-semibold text-white" id="hdr-cliente">SUCATAS GEOVANE</span>
+          <span class="text-slate-500">|</span>
+          <span>O.S. <strong class="text-sky-300" id="hdr-os">106282</strong></span>
+        </div>
+        <div class="flex items-center gap-2 font-mono-num">
+          <span>Max: <strong class="text-white" id="hdr-max">100.000 kg</strong></span>
+          <span>e=<strong class="text-white" id="hdr-e">20</strong></span>
+          <span class="px-1.5 py-0.2 rounded bg-blue-900/80 text-blue-200 border border-blue-700/50" id="hdr-classe">Cl. III</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="no-print fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div class="bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl border border-slate-700 flex items-center gap-2">
+      <span id="toast-icon" class="text-emerald-400">✓</span>
+      <span id="toast-msg">Salvo automaticamente</span>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO (SEM ALERT/CONFIRM NATIVO) -->
+  <div id="confirm-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 animate-fade-in">
+      <h3 id="modal-title" class="text-base font-bold text-slate-900 mb-1.5">Confirmar Ação</h3>
+      <p id="modal-desc" class="text-xs text-slate-600 leading-relaxed mb-4">Tem certeza que deseja continuar?</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancelar</button>
+        <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 transition">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="max-w-4xl mx-auto px-3 pt-3">
+
+    <!-- ===================================================================== -->
+    <!-- ABA 1: DADOS & BALANÇA                                                -->
+    <!-- ===================================================================== -->
+    <section id="tab-dados" class="tab-content no-print space-y-4">
+
+      <!-- Card: Identificação do Serviço -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-4">
+        <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center text-xs font-extrabold">1</span>
+            Identificação do Serviço
+          </h2>
+          <span class="text-[11px] text-slate-400 font-medium">Auto-salvo</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nº Certificado</label>
+            <input type="text" data-field="certificado" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none" placeholder="Ex: 2026-001" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">O.S. Nº</label>
+            <input type="text" data-field="os" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none" placeholder="Ex: 106282" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">R.S. Nº</label>
+            <input type="text" data-field="rs" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none" placeholder="Ex: 64204" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Data Calibração</label>
+            <input type="date" data-field="data" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Temp. Ambiente (°C)</label>
+            <input type="text" data-field="temperatura" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none" placeholder="Ex: 24,5" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Serviço RBC?</label>
+            <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
+              <button type="button" onclick="setRadio('rbc', 'Sim')" id="btn-rbc-Sim" class="py-1.5 rounded-lg text-xs font-bold transition">Sim</button>
+              <button type="button" onclick="setRadio('rbc', 'Não')" id="btn-rbc-Não" class="py-1.5 rounded-lg text-xs font-bold transition">Não</button>
+            </div>
+          </div>
+          <div id="rbc-acreditacao-box" class="col-span-2 sm:col-span-3 hidden">
+            <label class="block text-[11px] font-semibold text-blue-700 mb-1">Nº Acreditação RBC / Selo</label>
+            <input type="text" data-field="rbcNumero" class="w-full rounded-xl border border-blue-300 bg-blue-50/40 px-3 py-2 text-sm font-medium focus:border-blue-600 outline-none" placeholder="Informe o número do selo / acreditação RBC" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Dados do Cliente -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-4">
+        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
+          <span class="w-6 h-6 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center text-xs font-extrabold">2</span>
+          Dados do Cliente
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Cód. Cliente</label>
+            <input type="text" data-field="codCliente" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 outline-none" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Razão Social / Nome</label>
+            <input type="text" data-field="razaoSocial" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Cidade / UF</label>
+            <input type="text" data-field="cidade" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Localização / Setor</label>
+            <input type="text" data-field="localizacao" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 outline-none" placeholder="Ex: Portaria / Expedição" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Dados do Instrumento -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-4">
+        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
+          <span class="w-6 h-6 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center text-xs font-extrabold">3</span>
+          Dados do Instrumento (Balança)
+        </h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Unidade</label>
+            <select data-field="unidade" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold bg-white focus:border-blue-600 outline-none">
+              <option value="kg">kg (Quilograma)</option>
+              <option value="g">g (Grama)</option>
+              <option value="mg">mg (Miligrama)</option>
+              <option value="t">t (Tonelada)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Classe Exatidão</label>
+            <select data-field="classe" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold bg-white focus:border-blue-600 outline-none">
+              <option value="I">Classe I (Especial)</option>
+              <option value="II">Classe II (Fina)</option>
+              <option value="III">Classe III (Média)</option>
+              <option value="IIII">Classe IIII (Ordinária)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tipo</label>
+            <select data-field="tipo" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium bg-white focus:border-blue-600 outline-none">
+              <option value="Eletrônica">Eletrônica</option>
+              <option value="Mecânica">Mecânica</option>
+              <option value="Híbrida">Híbrida</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Marca</label>
+            <input type="text" data-field="marca" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Modelo</label>
+            <input type="text" data-field="modelo" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-blue-800 mb-1">Capacidade Máx.</label>
+            <input type="number" step="any" data-field="capMax" class="w-full rounded-xl border-2 border-blue-200 bg-blue-50/30 px-3 py-2 text-sm font-mono-num font-bold focus:border-blue-600 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-blue-800 mb-1">Divisão (d)</label>
+            <input type="number" step="any" data-field="divisaoD" class="w-full rounded-xl border-2 border-blue-200 bg-blue-50/30 px-3 py-2 text-sm font-mono-num font-bold focus:border-blue-600 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-blue-800 mb-1">Div. Verificação (e)</label>
+            <input type="number" step="any" data-field="divisaoE" class="w-full rounded-xl border-2 border-blue-200 bg-blue-50/30 px-3 py-2 text-sm font-mono-num font-bold focus:border-blue-600 outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nº de Série</label>
+            <input type="text" data-field="numSerie" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Portaria INMETRO</label>
+            <input type="text" data-field="portaria" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Patrimônio</label>
+            <input type="text" data-field="patrimonio" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">TAG / Ident.</label>
+            <input type="text" data-field="tag" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:border-blue-600 outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Calculadora Automática Portaria INMETRO -->
+      <div class="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl shadow-md p-4 border border-blue-800/60">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-sky-300 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25V13.5zm0 2.25h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25V18zm2.498-6.75h.007v.008h-.007v-.008zm0 2.25h.007

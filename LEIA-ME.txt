@@ -1,0 +1,35 @@
+MASTERTEC RCB DIGITAL - COMO PUBLICAR E INSTALAR
+
+1) PUBLICAR NO GITHUB (faça pelo computador)
+ 1. Entre em github.com com a sua conta.
+ 2. Clique em "+" > "New repository". Nome: rcb-digital. Marque "Public" e crie.
+ 3. Na página do repositório, clique em "uploading an existing file"
+    (ou "Add file" > "Upload files").
+ 4. Abra a pasta "publicar" deste pacote, selecione TODOS os arquivos de dentro
+    dela e arraste para a página. Não envie a pasta nem o .zip.
+ 5. Clique em "Commit changes".
+ 6. Vá em "Settings" > "Pages". Em "Source", deixe "Deploy from a branch".
+    Em "Branch", escolha "main" e "/ (root)". Clique em "Save".
+ 7. Espere alguns minutos e recarregue a página. O endereço será parecido com:
+    https://SEU-USUARIO.github.io/rcb-digital/
+
+2) INSTALAR NO CELULAR (com internet na primeira vez)
+ Android: abra o endereço no Chrome > menu de 3 pontos >
+          "Adicionar à tela inicial" ou "Instalar app".
+ iPhone:  abra o endereço no Safari > Compartilhar > "Adicionar à Tela de Início".
+          Use sempre pelo ícone: o que for salvo no Safari pode não aparecer nele.
+
+3) TESTE ANTES DE USAR EM CAMPO
+ 1. Abra pelo ícone com internet e espere carregar.
+ 2. Feche, ligue o modo avião e abra de novo. Tem que abrir normalmente.
+ 3. Preencha um teste, assine, salve no histórico e gere o PDF.
+
+4) ATUALIZAR O PROGRAMA
+ Envie o index.html novo no mesmo repositório (Add file > Upload files).
+ O celular pega a versão nova ao abrir com internet.
+ Não mude o nome do repositório: o histórico fica preso ao endereço.
+
+5) IMPORTANTE
+ As calibrações ficam só no celular de quem fez; não vão para o GitHub.
+ Limpar os dados do navegador ou desinstalar pode apagar tudo.
+ Gere e guarde o PDF de cada calibração.
